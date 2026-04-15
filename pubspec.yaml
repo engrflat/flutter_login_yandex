@@ -1,12 +1,12 @@
 name: flutter_login_yandex_updated
 description: Flutter plugin for authorization with Yandex LoginSDK for iOS and Android
-version: 0.0.9
+version: 0.0.10
 homepage: https://github.com/missionnowin/flutter_login_yandex
 repository: https://github.com/missionnowin/flutter_login_yandex
 issue_tracker: https://github.com/missionnowin/flutter_login_yandex/issues
 
 environment:
-  sdk: '>=3.1.2 <4.0.0'
+  sdk: ">=3.1.2 <4.0.0"
   flutter: ">=3.3.0"
 
 dependencies:

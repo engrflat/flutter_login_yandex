@@ -15,7 +15,7 @@ A new Flutter plugin project.
   s.source           = { :path => '.' }
   s.source_files = 'Classes/**/*'
   s.dependency 'Flutter'
-  s.dependency 'YandexLoginSDK', '~> 3.0.1'
+  s.dependency 'YandexLoginSDK', '~> 3.1.0'
   s.platform = :ios, '12.0'
 
   # Flutter.framework does not contain a i386 slice.
