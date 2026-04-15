@@ -1,3 +1,4 @@
+import 'package:flutter_login_yandex_updated/flutter_login_yandex.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
 import 'flutter_login_yandex_method_channel.dart';
@@ -24,7 +25,9 @@ abstract class FlutterLoginYandexPlatform extends PlatformInterface {
     _instance = instance;
   }
 
-  Future<Map<Object?, Object?>?> signIn() {
+  Future<Map<Object?, Object?>?> signIn({
+    YandexAuthStrategy strategy = YandexAuthStrategy.defaultStrategy,
+  }) {
     throw UnimplementedError('signIn() has not been implemented.');
   }
 

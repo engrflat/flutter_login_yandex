@@ -1,8 +1,15 @@
 import 'flutter_login_yandex_platform_interface.dart';
 
+enum YandexAuthStrategy {
+  defaultStrategy,
+  webOnly,
+}
+
 class FlutterLoginYandex {
-  Future<Map<Object?, Object?>?> signIn() {
-    return FlutterLoginYandexPlatform.instance.signIn();
+  Future<Map<Object?, Object?>?> signIn({
+    YandexAuthStrategy strategy = YandexAuthStrategy.defaultStrategy,
+  }) {
+    return FlutterLoginYandexPlatform.instance.signIn(strategy: strategy);
   }
 
   Future<Map<Object?, Object?>?> signOut() {

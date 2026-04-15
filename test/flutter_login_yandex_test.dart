@@ -8,7 +8,9 @@ class MockFlutterLoginYandexPlatform
     with MockPlatformInterfaceMixin
     implements FlutterLoginYandexPlatform {
   @override
-  Future<Map<String, String>?> signIn() => Future.value({'42': '42'});
+  Future<Map<String, String>?> signIn(
+          {YandexAuthStrategy strategy = YandexAuthStrategy.defaultStrategy}) =>
+      Future.value({'42': '42'});
 
   @override
   Future<Map<Object?, Object?>?> signOut() {

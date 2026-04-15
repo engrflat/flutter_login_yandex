@@ -11,6 +11,15 @@ enum InitSdkArg: String {
     case clientId
 }
 
+enum SignInArg: String {
+    case strategy
+}
+
+enum StrategyArg: String {
+    case `default` = "default"
+    case webOnly = "webOnly"
+}
+
 public class SwiftFlutterLoginYandexPlugin: NSObject, FlutterPlugin {
 
     private lazy var _loginDelegate = LogInDelegate()
@@ -35,7 +44,7 @@ public class SwiftFlutterLoginYandexPlugin: NSObject, FlutterPlugin {
 
         switch method {
             case .signIn:
-                logIn(result: result)
+                logIn(call: call, result: result)
             case .signOut:
                 logOut(result: result)
         }
@@ -67,18 +76,31 @@ public class SwiftFlutterLoginYandexPlugin: NSObject, FlutterPlugin {
         return true
     }
 
-    private func logIn(result: @escaping FlutterResult) {
-        guard let viewController: UIViewController = UIApplication.shared.keyWindow?.rootViewController else {
-              result(nil)
-              return
-          }
-        _loginDelegate.startLogin(result: result)
-        do {
-            try YandexLoginSDK.shared.authorize(with: viewController)
-        } catch {
-            result(nil)
-        }
+    private func logIn(call: FlutterMethodCall, result: @escaping FlutterResult) {
+    guard let viewController = UIApplication.shared.keyWindow?.rootViewController else {
+        result(nil)
+        return
     }
+
+    let args = call.arguments as? [String: Any]
+    let strategyRaw = args?[SignInArg.strategy.rawValue] as? String ?? "default"
+
+    _loginDelegate.startLogin(result: result)
+
+    do {
+        switch StrategyArg(rawValue: strategyRaw) ?? .default {
+        case .default:
+            try YandexLoginSDK.shared.authorize(with: viewController)
+        case .webOnly:
+            try YandexLoginSDK.shared.authorize(
+                with: viewController,
+                authorizationStrategy: .webOnly
+            )
+        }
+    } catch {
+        result(["error": error.localizedDescription])
+    }
+}
     
     private func logOut(result: @escaping FlutterResult) {
         do {
