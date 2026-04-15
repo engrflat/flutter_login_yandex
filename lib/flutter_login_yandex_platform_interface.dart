@@ -31,6 +31,10 @@ abstract class FlutterLoginYandexPlatform extends PlatformInterface {
     throw UnimplementedError('signIn() has not been implemented.');
   }
 
+  Future<Map<Object?, Object?>?> handleOpenUrl(String url) {
+    throw UnimplementedError('handleOpenUrl() has not been implemented.');
+  }
+
   Future<Map<Object?, Object?>?> signOut() {
     throw UnimplementedError('signOut() has not been implemented.');
   }

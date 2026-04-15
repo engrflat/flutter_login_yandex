@@ -26,6 +26,14 @@ class MethodChannelFlutterLoginYandex extends FlutterLoginYandexPlatform {
   }
 
   @override
+  Future<Map<Object?, Object?>?> handleOpenUrl(String url) async {
+    return methodChannel.invokeMethod<Map<Object?, Object?>>(
+      'handleOpenUrl',
+      {'url': url},
+    );
+  }
+
+  @override
   Future<Map<Object?, Object?>?> signOut() async {
     final result =
         await methodChannel.invokeMethod<Map<Object?, Object?>>('signOut');

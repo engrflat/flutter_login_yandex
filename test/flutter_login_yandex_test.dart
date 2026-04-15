@@ -8,14 +8,19 @@ class MockFlutterLoginYandexPlatform
     with MockPlatformInterfaceMixin
     implements FlutterLoginYandexPlatform {
   @override
-  Future<Map<String, String>?> signIn(
-          {YandexAuthStrategy strategy = YandexAuthStrategy.defaultStrategy}) =>
-      Future.value({'42': '42'});
+  Future<Map<Object?, Object?>?> signIn({
+    YandexAuthStrategy strategy = YandexAuthStrategy.defaultStrategy,
+  }) =>
+      Future.value({'token': '42'});
+
+  @override
+  Future<Map<Object?, Object?>?> handleOpenUrl(String url) {
+    return Future.value({'token': url});
+  }
 
   @override
   Future<Map<Object?, Object?>?> signOut() {
-    // TODO: implement signOut
-    throw UnimplementedError();
+    return Future.value(null);
   }
 }
 
@@ -27,12 +32,22 @@ void main() {
     expect(initialPlatform, isInstanceOf<MethodChannelFlutterLoginYandex>());
   });
 
-  test('getPlatformVersion', () async {
-    FlutterLoginYandex flutterLoginYandexPlugin = FlutterLoginYandex();
-    MockFlutterLoginYandexPlatform fakePlatform =
-        MockFlutterLoginYandexPlatform();
+  test('signIn proxies to the platform implementation', () async {
+    final flutterLoginYandexPlugin = FlutterLoginYandex();
+    final fakePlatform = MockFlutterLoginYandexPlatform();
     FlutterLoginYandexPlatform.instance = fakePlatform;
 
-    expect(await flutterLoginYandexPlugin.signIn(), '42');
+    expect(await flutterLoginYandexPlugin.signIn(), {'token': '42'});
+  });
+
+  test('handleOpenUrl proxies to the platform implementation', () async {
+    final flutterLoginYandexPlugin = FlutterLoginYandex();
+    final fakePlatform = MockFlutterLoginYandexPlatform();
+    FlutterLoginYandexPlatform.instance = fakePlatform;
+
+    expect(
+      await flutterLoginYandexPlugin.handleOpenUrl('yandexlogin://callback'),
+      {'token': 'yandexlogin://callback'},
+    );
   });
 }

@@ -12,6 +12,10 @@ class FlutterLoginYandex {
     return FlutterLoginYandexPlatform.instance.signIn(strategy: strategy);
   }
 
+  Future<Map<Object?, Object?>?> handleOpenUrl(String url) {
+    return FlutterLoginYandexPlatform.instance.handleOpenUrl(url);
+  }
+
   Future<Map<Object?, Object?>?> signOut() {
     return FlutterLoginYandexPlatform.instance.signOut();
   }

@@ -72,3 +72,14 @@ final flutterLoginYandexPlugin = FlutterLoginYandex();
 final response = await _flutterLoginYandexPlugin.signIn();
 saveToken(response['token'] as String);
 ```
+
+If you receive the iOS redirect URL in Flutter and need to finish the login flow manually, pass it back into the plugin:
+
+```
+final flutterLoginYandexPlugin = FlutterLoginYandex();
+final response = await flutterLoginYandexPlugin.handleOpenUrl(urlString);
+
+if (response?['token'] case final token?) {
+	saveToken(token as String);
+}
+```
